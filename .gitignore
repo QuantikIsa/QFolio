@@ -1,0 +1,16 @@
+# Build & Astro cache
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
