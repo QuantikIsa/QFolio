@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+    --color-dark-green: #0A3323;
+    --color-moss-green: #839958;
+    --color-beige: #F7F4D5;
+    --color-rosy-brown: #D3968C;
+    --color-midnight-green: #105666;
+    --color-dark-rosy: #A16F67;
+
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-beige);
+        color: var(--color-dark-green);
+        background-image:
+            linear-gradient(to right, #2c2c2c12 1px, transparent 1px),
+            linear-gradient(to bottom, #2c2c2c12 1px, transparent 1px);
+        background-size: 24px 24px;
+        font-family: var(--font-mono);
+    }
+
+    ::selection {
+        background-color: var(--color-rosy-brown);
+        color: var(--color-dark-green);
+    }
+}
+
+@layer utilities {
+    .shadow-brutal {
+        box-shadow: 6px 6px 0px 0px var(--color-dark-green);
+    }
+    .shadow-brutal-sm {
+        box-shadow: 4px 4px 0px 0px var(--color-dark-green);
+    }
+    .shadow-brutal-lg {
+        box-shadow: 8px 8px 0px 0px var(--color-dark-green);
+    }
+    .shadow-brutal-moss {
+        box-shadow: 4px 4px 0px 0px var(--color-moss-green);
+    }
+}
