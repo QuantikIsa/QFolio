@@ -1,0 +1,39 @@
+---
+import { TERMINAL_TOOLS } from '../data/config';
+---
+
+<div class="w-full max-w-lg bg-midnight-green border-2 border-dark-green shadow-brutal rounded-md overflow-hidden font-mono text-beige">
+    <div class="bg-dark-green px-4 py-2 flex items-center justify-between border-b-2 border-dark-green">
+        <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-rosy-brown border border-black/20"></div>
+            <div class="w-3 h-3 rounded-full bg-beige border border-black/20"></div>
+            <div class="w-3 h-3 rounded-full bg-moss-green border border-black/20"></div>
+        </div>
+        <div class="font-bold tracking-tight text-beige text-sm">
+            isa@portfolio: ~
+        </div>
+        <div class="w-10"></div>
+    </div>
+
+    <div class="p-6 text-sm overflow-x-auto whitespace-nowrap">
+        <p class="mb-2">
+            <span class="text-moss-green font-bold">&gt;</span> ls -l /usr/bin/tools
+        </p>
+        <p class="mb-4 opacity-80">total {TERMINAL_TOOLS.length}</p>
+
+        <div class="flex flex-col gap-1 mb-2">
+            {TERMINAL_TOOLS.map(({ permissions, name, category, colorClass }) => (
+                <div class="grid grid-cols-[auto_auto_1fr] gap-x-4 px-1 hover:bg-white/5 rounded transition-colors">
+                    <span class="opacity-70">{permissions}</span>
+                    <span class={`${colorClass} font-bold`}>{name}</span>
+                    <span class="opacity-60 text-xs self-center">{category}</span>
+                </div>
+            ))}
+        </div>
+
+        <p class="mt-4 flex items-center gap-2">
+            <span class="text-moss-green font-bold">&gt;</span>
+            <span class="bg-beige w-2 h-4 animate-pulse inline-block"></span>
+        </p>
+    </div>
+</div>

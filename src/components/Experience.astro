@@ -1,0 +1,35 @@
+---
+import { EXPERIENCES } from '../data/config';
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full">
+    {
+        EXPERIENCES.map(({ title, date, description, tags }) => (
+            <article class="bg-beige border-2 border-dark-green shadow-brutal p-6 flex flex-col h-full hover:-translate-y-1 hover:shadow-brutal-lg transition-all duration-200">
+                <div class="flex-grow">
+                    <h3 class="font-bold text-lg mb-2 text-midnight-green leading-snug">
+                        {title}
+                    </h3>
+
+                    <div class="mb-4">
+                        <span class="inline-block bg-dark-green text-beige text-xs px-2 py-1 border border-dark-green">
+                            {date}
+                        </span>
+                    </div>
+
+                    <p class="text-sm mb-6 leading-relaxed opacity-90">
+                        {description}
+                    </p>
+                </div>
+
+                <ul class="flex flex-wrap gap-2 mt-auto">
+                    {tags.map((tag) => (
+                        <li class="text-xs font-bold px-2 py-1 bg-rosy-brown border border-dark-green text-beige shadow-[2px_2px_0_0_#0A3323]">
+                            {tag}
+                        </li>
+                    ))}
+                </ul>
+            </article>
+        ))
+    }
+</div>

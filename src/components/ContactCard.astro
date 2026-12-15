@@ -1,0 +1,52 @@
+---
+import LinkedInIcon from '../icons/LinkedIn.astro';
+import GitHubIcon from '../icons/GitHub.astro';
+import EmailIcon from '../icons/Email.astro';
+
+import type { ContactLink } from '../types';
+type Props = ContactLink;
+
+const { id, platform, textLines, buttonText, buttonColorClass, url, copyValue } = Astro.props;
+
+const ICONS = {
+    linkedin: LinkedInIcon,
+    github: GitHubIcon,
+    email: EmailIcon,
+};
+
+const CurrentIcon = ICONS[id];
+---
+
+<div class="border-2 rounded p-6 md:p-8 bg-beige flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-8 shadow-brutal-sm border-dark-green">
+    <CurrentIcon class="w-14 h-14 md:w-20 md:h-20 text-dark-green shrink-0" />
+
+    <div class="flex-1 flex flex-col gap-4 w-full">
+        <div class="font-mono text-xs sm:text-sm leading-relaxed text-dark-green flex flex-col gap-1 break-all sm:break-normal">
+            {textLines.map((line) => (
+                <div>{line}</div>
+            ))}
+        </div>
+
+        {url && buttonText && (
+            <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`block text-center w-full md:w-fit text-beige font-bold text-sm tracking-tight uppercase px-4 py-3 rounded shadow-brutal-sm ${buttonColorClass} hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-all`}
+            >
+                {buttonText} [{platform}]
+            </a>
+        )}
+
+        {copyValue && buttonText && (
+            <button
+                type="button"
+                data-copy={copyValue}
+                data-default-label={`${buttonText} [${platform}]`}
+                class={`copy-btn cursor-pointer block text-center w-full md:w-fit text-beige font-bold text-sm tracking-tight uppercase px-4 py-3 rounded shadow-brutal-sm ${buttonColorClass} hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-all`}
+            >
+                {buttonText} [{platform}]
+            </button>
+        )}
+    </div>
+</div>

@@ -1,0 +1,156 @@
+---
+import ProjectCard from './ProjectsCard.astro';
+import ProjectModal from './ProjectModal.astro';
+import FlechitaIcon from '../icons/Flechita.astro';
+import FlechitaDchIcon from '../icons/FlechitaDch.astro';
+import { PROJECTS } from '../data/projects';
+
+const isCyclic = PROJECTS.length >= 3;
+const containerLayoutClass = isCyclic
+    ? 'min-h-[34rem] md:min-h-[40rem]'
+    : 'min-h-[34rem] gap-8 flex-wrap';
+const trackLayoutClass = isCyclic ? 'relative h-full' : 'gap-8 flex-wrap';
+const wrapperLayoutClass = isCyclic
+    ? 'absolute transition-all duration-500 ease-in-out'
+    : 'relative transition-all duration-300 hover:-translate-y-2 rounded-md';
+---
+
+<section
+    id="projects"
+    class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-16 border-y-2 border-dark-green bg-cover bg-center overflow-hidden font-mono scroll-mt-24"
+    style="background-image: url('/fondo_proyectos.webp');"
+>
+    <div class="absolute inset-0 bg-[#061A12]/60 backdrop-blur-[2px]"></div>
+
+    <div
+        id="projects-container"
+        data-cyclic={isCyclic.toString()}
+        class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 flex flex-col items-center lg:items-start"
+    >
+        <h2 class="text-2xl md:text-3xl font-bold text-beige flex items-center gap-3 mb-10 md:mb-12 drop-shadow-md w-full justify-center lg:justify-start">
+            <span class="bg-rosy-brown text-beige px-3 py-1 border-2 border-rosy-brown shadow-[4px_4px_0_0_#A16F67]">
+                #
+            </span>
+            GALERÍA DE PROYECTOS
+        </h2>
+
+        <div class:list={['relative w-full flex items-center justify-center', containerLayoutClass]}>
+            {isCyclic && (
+                <button
+                    id="btn-prev"
+                    type="button"
+                    aria-label="Proyecto anterior"
+                    class="cursor-pointer absolute -left-2 md:-left-8 lg:-left-12 z-30 bg-beige border-2 border-dark-green p-2 md:p-3 shadow-brutal-sm active:translate-y-1 active:shadow-none transition-all hidden md:block hover:bg-white"
+                >
+                    <FlechitaIcon class="w-6 h-6 text-dark-green" />
+                </button>
+            )}
+
+            <div id="carousel-track" class:list={['w-full max-w-7xl flex items-center justify-center', trackLayoutClass]}>
+                {PROJECTS.map((proj, i) => (
+                    <div class:list={['carousel-wrapper', wrapperLayoutClass]} data-index={i}>
+                        <ProjectCard {...proj} />
+                    </div>
+                ))}
+            </div>
+
+            {isCyclic && (
+                <button
+                    id="btn-next"
+                    type="button"
+                    aria-label="Proyecto siguiente"
+                    class="cursor-pointer absolute -right-2 md:-right-8 lg:-right-12 z-30 bg-beige border-2 border-dark-green p-2 md:p-3 shadow-brutal-sm active:translate-y-1 active:shadow-none transition-all hidden md:block hover:bg-white"
+                >
+                    <FlechitaDchIcon class="w-6 h-6 text-dark-green" />
+                </button>
+            )}
+        </div>
+    </div>
+
+    {PROJECTS.map((proj) => <ProjectModal {...proj} />)}
+</section>
+
+<script>
+    const container = document.getElementById('projects-container');
+    const isCyclic = container?.dataset.cyclic === 'true';
+
+    const openModal = (targetId: string | undefined | null) => {
+        if (!targetId) return;
+        const modal = document.getElementById(targetId) as HTMLDialogElement | null;
+        modal?.showModal();
+    };
+
+    document.querySelectorAll('.close-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const modal = btn.closest('dialog') as HTMLDialogElement | null;
+            modal?.close();
+        });
+    });
+
+    document.querySelectorAll('dialog').forEach((dialog) => {
+        dialog.addEventListener('click', (e) => {
+            const rect = dialog.getBoundingClientRect();
+            const isInDialog =
+                rect.top <= e.clientY &&
+                e.clientY <= rect.top + rect.height &&
+                rect.left <= e.clientX &&
+                e.clientX <= rect.left + rect.width;
+            if (!isInDialog) dialog.close();
+        });
+    });
+
+    const wrappers = Array.from(document.querySelectorAll('.carousel-wrapper')) as HTMLElement[];
+
+    if (isCyclic) {
+        const btnNext = document.getElementById('btn-next');
+        const btnPrev = document.getElementById('btn-prev');
+        const total = wrappers.length;
+        let current = 0;
+
+        const updateCarousel = () => {
+            const isMobile = window.innerWidth < 768;
+            const offset = isMobile ? 80 : 92;
+
+            wrappers.forEach((el, index) => {
+                el.classList.remove('pointer-events-none', 'z-20', 'z-10', 'z-0');
+
+                if (index === current) {
+                    el.style.transform = 'translateX(0) scale(1.05)';
+                    el.style.opacity = '1';
+                    el.classList.add('z-20');
+                } else if (index === (current - 1 + total) % total) {
+                    el.style.transform = `translateX(-${offset}%) scale(0.9)`;
+                    el.style.opacity = '1';
+                    el.classList.add('z-10');
+                } else if (index === (current + 1) % total) {
+                    el.style.transform = `translateX(${offset}%) scale(0.9)`;
+                    el.style.opacity = '1';
+                    el.classList.add('z-10');
+                } else {
+                    el.style.transform = 'translateX(0) scale(0.8)';
+                    el.style.opacity = '0';
+                    el.classList.add('z-0', 'pointer-events-none');
+                }
+            });
+        };
+
+        btnNext?.addEventListener('click', () => {
+            current = (current + 1) % total;
+            updateCarousel();
+        });
+        btnPrev?.addEventListener('click', () => {
+            current = (current - 1 + total) % total;
+            updateCarousel();
+        });
+
+        updateCarousel();
+        window.addEventListener('resize', updateCarousel);
+    }
+
+    wrappers.forEach((el) => {
+        el.addEventListener('click', () => {
+            const card = el.querySelector('.project-card') as HTMLElement | null;
+            openModal(card?.dataset.target);
+        });
+    });
+</script>

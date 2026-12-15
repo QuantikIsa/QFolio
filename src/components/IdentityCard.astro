@@ -1,0 +1,30 @@
+---
+import FolderIcon from '../icons/Folder.astro';
+import Code from './Code.astro';
+---
+
+<div class="w-full max-w-sm bg-beige border-2 border-dark-green shadow-brutal rounded-md overflow-hidden font-mono text-dark-green">
+    <div class="bg-rosy-brown border-b-2 border-dark-green px-4 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold tracking-tight">
+            <FolderIcon class="w-5 h-5 shrink-0" />
+            <span>Hola! Soy...</span>
+        </div>
+    </div>
+
+    <div class="p-6 flex flex-col items-center">
+        <div class="size-24 rounded-full border-2 border-dark-green overflow-hidden mb-4 bg-white">
+            <img
+                src="https://avatars.githubusercontent.com/u/200401233?v=4"
+                alt="Foto de perfil de Isabel Villar García"
+                class="w-full h-full object-cover"
+            />
+        </div>
+
+        <h2 class="text-xl font-bold mb-1">Isabel Villar García</h2>
+        <p class="text-xs text-center mb-6 leading-relaxed">
+            Estudiante<br />(Ingeniería Informática &amp; Física, UDC/UNED)
+        </p>
+
+        <Code />
+    </div>
+</div>

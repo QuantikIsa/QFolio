@@ -1,0 +1,60 @@
+---
+import GithubIcon from '../icons/GitHub.astro';
+import type { ProjectItem } from '../types';
+type Props = ProjectItem;
+
+const { id, title, longDesc, image, github, liveUrl } = Astro.props;
+---
+
+<dialog
+    id={`modal-${id}`}
+    class="fixed inset-0 m-auto w-[90vw] max-w-3xl p-0 bg-beige border-2 border-dark-green shadow-brutal-lg font-mono text-dark-green backdrop:bg-midnight-green/80"
+>
+    <div class="border-b-2 border-dark-green px-6 py-4 flex justify-between items-center bg-moss-green text-beige gap-4">
+        <h3 class="font-bold uppercase tracking-wide text-sm md:text-base">{title}</h3>
+        <button
+            type="button"
+            aria-label="Cerrar modal"
+            class="close-modal cursor-pointer bg-red-400 hover:bg-red-500 text-white px-3 py-1 border-2 border-dark-green font-bold transition-colors"
+        >
+            X
+        </button>
+    </div>
+
+    <div class="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start">
+        <div class="w-full md:w-5/12 shrink-0">
+            <img
+                src={image}
+                alt={title}
+                class="w-full h-auto border-2 border-dark-green shadow-brutal-sm"
+            />
+        </div>
+
+        <div class="w-full flex flex-col gap-6">
+            <p class="text-sm leading-relaxed">{longDesc}</p>
+
+            <div class="flex flex-wrap gap-3">
+                {liveUrl && (
+                    <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-fit flex items-center gap-2 px-5 py-3 bg-midnight-green text-beige border-2 border-dark-green shadow-brutal-sm hover:-translate-y-1 transition-all font-bold text-sm"
+                    >
+                        <span>Abrir Demo ↗</span>
+                    </a>
+                )}
+
+                <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-fit flex items-center gap-3 px-5 py-3 bg-white text-dark-green border-2 border-dark-green shadow-brutal-sm hover:-translate-y-1 transition-all font-bold text-sm"
+                >
+                    <GithubIcon class="w-5 h-5" />
+                    <span>Ver GitHub</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</dialog>

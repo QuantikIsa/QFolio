@@ -1,0 +1,37 @@
+---
+import ContactCard from './ContactCard.astro';
+import { CONTACT_LINKS } from '../data/config';
+---
+
+<div class="relative w-full border-4 border-dark-green rounded-md bg-dark-green shadow-[12px_12px_0_0_#0A3323]">
+    <div class="bg-rosy-brown border-b-2 border-dark-green px-4 py-2 flex justify-between items-center text-beige font-mono uppercase text-xs sm:text-sm font-bold tracking-tight rounded-t-sm">
+        <div># <span class="tracking-normal uppercase">QUANTUM_LINK_ACCESS // ESTABLISH_LINK.EXE</span></div>
+    </div>
+
+    <div class="px-6 py-8 md:px-8 md:py-10">
+        <div class="flex flex-col gap-6">
+            {CONTACT_LINKS.map((link) => <ContactCard {...link} />)}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.copy-btn').forEach((el) => { const btn = el as HTMLButtonElement;
+        btn.addEventListener('click', async () => {
+            const value = btn.dataset.copy;
+            const defaultLabel = btn.dataset.defaultLabel ?? btn.textContent ?? '';
+            if (!value) return;
+
+            try {
+                await navigator.clipboard.writeText(value);
+                btn.textContent = 'COPIADO AL PORTAPAPELES [✓]';
+            } catch {
+                btn.textContent = value;
+            }
+
+            window.setTimeout(() => {
+                btn.textContent = defaultLabel;
+            }, 2200);
+        });
+    });
+</script>
