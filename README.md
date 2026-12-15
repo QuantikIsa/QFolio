@@ -70,6 +70,12 @@ npm run build    # Genera la build estática de producción en dist/
 npm run preview  # Previsualiza la build de producción en local
 ```
 
+---
+
+## Author / Autoría
+
+**Isabel Villar García** — Computational Physics Showcase: [simulab-qisa.vercel.app](https://simulab-qisa.vercel.app/)
+
 ## License / Licencia
 
 MIT License — see [LICENSE](LICENSE).
